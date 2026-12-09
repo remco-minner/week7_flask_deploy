@@ -1,0 +1,21 @@
+<html>
+<head>
+    <title>Weerbericht</title>
+    <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+    <h1>Actueel weerbericht ({{ lat }}, {{ lon }})</h1>
+    {% if current %}
+    <ul>
+        <li>Tijdstip: {{ current.time }}</li>
+        <li>Temperatuur: {{ current.temperature_2m }} &deg;C</li>
+        <li>Luchtvochtigheid: {{ current.relative_humidity_2m }} %</li>
+        <li>Wind: {{ current.wind_speed_10m }} km/h</li>
+        <li>Weercode (WMO): {{ current.weather_code }}</li>
+    </ul>
+    {% else %}
+    <p>Weerdata niet beschikbaar (heeft de server internettoegang?): {{ error }}</p>
+    {% endif %}
+    <p><a href="/">Terug</a></p>
+</body>
+</html>

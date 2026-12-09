@@ -1,0 +1,15 @@
+<html>
+<head>
+    <title>Week 7 - Flask Microweb App</title>
+    <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+    <h1>Week 7 - Called via IP Gateway: {{ request.remote_addr }}</h1>
+    <h2>Current date and time (server): {{ datetime_now.strftime("%d-%m-%Y %H:%M:%S") }}</h2>
+    <ul>
+        <li><a href="/time">Datum en tijd (live)</a></li>
+        <li><a href="/map">Landkaart</a></li>
+        <li><a href="/weather">Weerbericht</a></li>
+    </ul>
+</body>
+</html>

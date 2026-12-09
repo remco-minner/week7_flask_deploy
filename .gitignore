@@ -1,0 +1,4 @@
+venv/
+logs/
+user.db
+__pycache__/
