@@ -1,9 +1,11 @@
 from flask import Flask, request, render_template
 import sqlite3
 import hashlib
+import os
 
 app = Flask(__name__)
-DB_NAME = "user.db"
+# In Docker: DB_PATH=/data/user.db (volume), anders user.db in de werkmap
+DB_NAME = os.environ.get("DB_PATH", "user.db")
 
 # --------------------------------------------------
 # HTML PAGES IN TEMPLATES FOLDER

@@ -8,7 +8,11 @@ COPY ./static /home/login_app/static/
 COPY ./templates /home/login_app/templates/
 COPY ./flask_app_login.py /home/login_app/
 
-# user.db wordt aangemaakt in de werkmap
 WORKDIR /home/login_app
+
+# Database in een volume: users blijven bewaard als de container verwijderd/vervangen wordt
+# Starten met: docker run -d --name login_app -p 5555:5555 -v login_db:/data <image>
+ENV DB_PATH=/data/user.db
+VOLUME /data
 EXPOSE 5555
 CMD ["python", "flask_app_login.py"]
