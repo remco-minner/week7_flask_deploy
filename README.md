@@ -21,7 +21,8 @@ scripts/test.sh         end-to-end test van beide apps vanaf eender welke client
 ## Vereisten
 
 - Server: Ubuntu 24.04 (Python 3.11 of nieuwer) met SSH-toegang, internettoegang (GitHub, PyPI, Open-Meteo) en `sudo`
-- Beheerstation (LABVM): `git`, `ssh`, `curl`; SSH-sleutel op de server (`ssh-copy-id`)
+- Beheerstation (LABVM): `git`, `ssh`, `curl`; SSH-sleutel op GitHub (origin via SSH) en op de server (`ssh-copy-id`)
+- Server: eigen SSH-sleutel als read-only Deploy key op de GitHub-repo
 
 ## Dependencies
 
@@ -31,7 +32,7 @@ Op de server (doel) installeert `pip install -r requirements.txt` exact dezelfde
 ## Manuele installatie (venv)
 
 ```bash
-git clone https://github.com/<gebruiker>/week7_flask_deploy.git
+git clone git@github.com:<gebruiker>/week7_flask_deploy.git
 cd week7_flask_deploy
 python3 -m venv venv
 source venv/bin/activate
